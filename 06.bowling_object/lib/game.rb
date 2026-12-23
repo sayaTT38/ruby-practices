@@ -24,7 +24,7 @@ class Game
       @frames[index + 1].first_shot_score
     elsif @frames[index].strike?
       if @frames[index + 1].strike?
-        @frames[index + 1].first_shot_score +  @frames[index + 2].first_shot_score
+        @frames[index + 1].first_shot_score + @frames[index + 2].first_shot_score
       else
         @frames[index + 1].first_shot_score + @frames[index + 1].second_shot_score
       end
