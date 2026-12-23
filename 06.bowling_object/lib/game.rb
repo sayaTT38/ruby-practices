@@ -6,8 +6,7 @@ class Game
   NORMAL_FRAME_COUNT = 9
 
   def initialize(marks)
-    @marks = marks
-    @frames = build_frames
+    @frames = build_frames(marks)
   end
 
   def score
@@ -35,20 +34,20 @@ class Game
     end
   end
 
-  def build_frames
+  def build_frames(marks)
     position = 0
     frames = []
     NORMAL_FRAME_COUNT.times do
-      if @marks[position] == 'X'
-        frames << Frame.new(@marks[position])
+      if marks[position] == 'X'
+        frames << Frame.new(marks[position])
         position += 1
       else
-        frames << Frame.new(@marks[position], @marks[position + 1])
+        frames << Frame.new(marks[position], marks[position + 1])
         position += 2
       end
     end
     # 10フレーム目 ※10フレーム目だけ、配列の長さが3以上の可能性がある
-    frames << Frame.new(*@marks[position..])
+    frames << Frame.new(*marks[position..])
   end
 
   def last_frame?(index)
