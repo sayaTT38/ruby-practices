@@ -4,7 +4,6 @@ require './lib/game'
 require 'minitest/autorun'
 
 class GameTest < Minitest::Test
-
   def test_score_ストライクスペアなし
     game = Game.new(['0', '4', '1', '5', '0', '0', '0', '0' ,'4', '2', '4', '3', '2', '5', '1', '8', '1', '0', '4', '2'])
     assert_equal 46, game.score

@@ -4,7 +4,6 @@ require './lib/shot'
 require 'minitest/autorun'
 
 class ShotTest < Minitest::Test
-
   def test_shot_ストライク
     shot = Shot.new('X')
     assert_equal 10, shot.score
