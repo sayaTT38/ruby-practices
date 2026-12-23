@@ -9,7 +9,6 @@ class Game
   end
 
   def score
-    # @frames.sum(&:score)
     @frames.each_with_index.sum do |frame, index|
       if !last_frame?(index) && (frame.spare? || frame.strike?)
         frame.score + calc_bonus(index)

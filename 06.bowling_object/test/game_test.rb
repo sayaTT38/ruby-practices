@@ -10,12 +10,12 @@ class GameTest < Minitest::Test
     assert_equal 46, game.score
   end
 
-  def test_score_スペアのボーナス
+  def test_score_スペア
     game = Game.new(['6', '4', '3', '2', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0'])
     assert_equal 18, game.score
   end
 
-  def test_score_ストライクのボーナス
+  def test_score_ストライク
     game = Game.new(['X', '3', '2', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0'])
     assert_equal 20, game.score
   end
