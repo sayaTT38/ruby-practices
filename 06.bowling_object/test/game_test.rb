@@ -35,23 +35,8 @@ class GameTest < Minitest::Test
     assert_equal 144, game.score
   end
 
-def test_score_10フレーム目スペア
-  game = Game.new(['0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '5', '5', '0'])
-  assert_equal 10, game.score
-end
-
-  def test_build_frames_10フレーム目ストライクの場合
-    game = Game.new(['6', '3', '9', '0', '0', '3', '8', '2', '7', '3', 'X', '9', '1', '8', '0', 'X', 'X', 'X', 'X'])
-    assert_equal 10, game.build_frames.length
-  end
-
-  def test_build_frames_10フレーム目スペアの場合
-    game = Game.new(['6', '3', '9', '0', '0', '3', '8', '2', '7', '3', 'X', '9', '1', '8', '0', 'X', '6', '4', '5'])
-    assert_equal 10, game.build_frames.length
-  end
-
-  def test_build_frames_10フレーム目2投で終わる場合
-    game = Game.new(['6', '3', '9', '0', '0', '3', '8', '2', '7', '3', 'X', '9', '1', '8', '0', 'X', '6', '3'])
-    assert_equal 10, game.build_frames.length
+  def test_score_10フレーム目スペア
+    game = Game.new(['0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '5', '5', '0'])
+    assert_equal 10, game.score
   end
 end

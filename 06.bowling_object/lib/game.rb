@@ -3,6 +3,8 @@
 require_relative 'frame'
 
 class Game
+  NORMAL_FRAME_COUNT = 9
+
   def initialize(marks)
     @marks = marks
     @frames = build_frames
@@ -18,24 +20,25 @@ class Game
     end
   end
 
+  private
+
   def calc_bonus(index)
+    next_frame = @frames[index + 1]
     if @frames[index].spare?
-      @frames[index + 1].first_shot_score
+      next_frame.first_shot_score
     elsif @frames[index].strike?
-      if @frames[index + 1].strike?
-        @frames[index + 1].first_shot_score + @frames[index + 2].first_shot_score
+      if next_frame.strike?
+        next_frame.first_shot_score + @frames[index + 2].first_shot_score
       else
-        @frames[index + 1].first_shot_score + @frames[index + 1].second_shot_score
+        next_frame.first_shot_score + next_frame.second_shot_score
       end
-    else
-      0
     end
   end
 
   def build_frames
     position = 0
     frames = []
-    9.times do
+    NORMAL_FRAME_COUNT.times do
       if @marks[position] == 'X'
         frames << Frame.new(@marks[position])
         position += 1
@@ -48,9 +51,7 @@ class Game
     frames << Frame.new(*@marks[position..])
   end
 
-  private
-
   def last_frame?(index)
-    index == 9
+    index == @frames.length - 1
   end
 end
